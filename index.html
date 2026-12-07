@@ -1,45 +1,377 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Under Construction</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abstrakt Re</title>
+  <meta name="description" content="Clarity through abstractions. Each project lives under this domain, open to people and to agents.">
+  <meta name="theme-color" content="#fdfdfc">
+  <link rel="canonical" href="https://abstraktre.com/">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/337943099?s=200&amp;v=4">
+  <!-- What chat apps and social sites show for a shared link (Open Graph). -->
+  <meta property="og:site_name" content="Abstrakt Re">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abstraktre.com/">
+  <meta property="og:title" content="Abstrakt Re">
+  <meta property="og:description" content="Clarity through abstractions.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/337943099?s=400&amp;v=4">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="Abstrakt Re">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <style>
+    :root {
+      --paper: #fdfdfc;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --body: #6b6b67;
+      --muted: #8a8a86;
+      --faint: #b5b4ae;
+      --line: #d9d8d2;
+      --accent: #c44d2b;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont,
-                         "Segoe UI", sans-serif;
-            background: #f8f9fb;
-            color: #202124;
-            text-align: center;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        main {
-            padding: 32px;
-        }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.7;
+    }
 
-        h1 {
-            font-size: 2rem;
-            font-weight: 600;
-        }
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
 
-        p {
-            color: #6b7280;
-            line-height: 1.7;
-        }
-    </style>
+    a:hover {
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+    }
+
+    h1,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: inherit;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 56ch;
+      margin-top: 40px;
+    }
+
+    .domain {
+      margin-top: 48px;
+    }
+
+    /* A project's box. The whole box is one button that shows the latest brief under it.
+       The tree is drawn on top but lets clicks through to the button, except on its links. */
+    .project {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .project-toggle {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .project-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    .project-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tree {
+      position: relative;
+      padding: 18px 22px 12px;
+      pointer-events: none;
+      font-size: clamp(13px, 3.4vw, 15px);
+      line-height: 1.9;
+    }
+
+    .tree a {
+      pointer-events: auto;
+    }
+
+    .tree ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Columns: branch, path, description. The project's own row has no branch, so its path
+       spans both. */
+    .tree li {
+      display: flex;
+      align-items: baseline;
+      color: var(--body);
+    }
+
+    .tree .tree-root {
+      color: var(--ink);
+    }
+
+    .branch {
+      flex: 0 0 4ch;
+      color: var(--faint);
+      white-space: pre;
+    }
+
+    .path {
+      flex: 0 0 17ch;
+    }
+
+    .tree-root .path {
+      flex-basis: 21ch;
+      font-weight: 600;
+    }
+
+    .desc {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .status {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 1ch;
+      color: var(--accent);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hint {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1ch;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hint svg {
+      transition: transform 0.15s;
+    }
+
+    .project-toggle[aria-expanded="true"] + .tree .hint svg {
+      transform: rotate(180deg);
+    }
+
+    /* Lined up with the text inside the box: its padding plus its border. */
+    .latest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 3ch;
+      margin-top: 20px;
+      padding: 0 23px;
+    }
+
+    /* display: flex would otherwise override the hidden attribute. */
+    .latest[hidden] {
+      display: none;
+    }
+
+    .latest-date {
+      flex: none;
+    }
+
+    .latest-link {
+      flex: 1 1 360px;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 4ch;
+      margin-top: 64px;
+    }
+
+    /* Phones: the project's description moves under its name, and the columns narrow. */
+    @media (max-width: 560px) {
+      .page {
+        padding: 56px 16px 48px;
+      }
+
+      .tree {
+        padding: 14px 16px 10px;
+      }
+
+      .tree-root {
+        flex-wrap: wrap;
+      }
+
+      .tree-root .path {
+        flex: 1 0 auto;
+      }
+
+      .tree-root .desc {
+        flex-basis: 100%;
+        order: 1;
+      }
+
+      .path {
+        flex-basis: 16ch;
+      }
+
+      .latest {
+        padding: 0 17px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-    <main>
-        <h1>Under Construction</h1>
-        <p>Something new is taking shape.</p>
-        <p>Please check back soon.</p>
-    </main>
+  <main class="page">
+    <header>
+      <h1>Abstrakt Re</h1>
+      <p class="muted">Clarity through abstractions.</p>
+    </header>
+
+    <p class="intro">Each project lives under this domain, open to people and to agents.</p>
+
+    <p class="domain muted">abstraktre.com/</p>
+
+    <div class="project">
+      <button
+        class="project-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="wave-log-latest"
+        aria-label="Latest Wave Log brief"
+      ></button>
+      <div class="tree">
+        <ul aria-label="Wave Log">
+          <li class="tree-root">
+            <a class="path" href="/wave-log/">wave-log/</a>
+            <span class="desc">A daily TL;DR on big news for markets</span>
+            <span class="status"><span class="dot" aria-hidden="true"></span>live</span>
+          </li>
+          <li>
+            <span class="branch" aria-hidden="true">├──</span>
+            <a class="path" href="/wave-log/zh/">zh/</a>
+            <span class="desc" lang="zh-Hans">观潮日志 · 简体中文</span>
+          </li>
+          <li>
+            <span class="branch" aria-hidden="true">├──</span>
+            <a class="path" href="/wave-log/search/">search/</a>
+            <span class="desc">Every past signal</span>
+          </li>
+          <li>
+            <span class="branch" aria-hidden="true">├──</span>
+            <a class="path" href="/wave-log/subscribe.html">subscribe.html</a>
+            <span class="desc">By email</span>
+          </li>
+          <li>
+            <span class="branch" aria-hidden="true">├──</span>
+            <a class="path" href="/wave-log/feed.xml">feed.xml</a>
+            <span class="desc">RSS</span>
+          </li>
+          <li>
+            <span class="branch" aria-hidden="true">└──</span>
+            <a class="path" href="/wave-log/llms.txt">llms.txt</a>
+            <span class="desc">For agents</span>
+          </li>
+        </ul>
+        <p class="hint" aria-hidden="true">
+          <span class="hint-label">show latest</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" focusable="false">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+          </svg>
+        </p>
+      </div>
+    </div>
+
+    <!-- Filled in from Wave Log's latest brief. Until it loads, or if it can't, the line
+         links to Wave Log's home page, which shows the latest brief. -->
+    <p class="latest" id="wave-log-latest" hidden>
+      <span class="latest-date muted">latest</span>
+      <a class="latest-link" href="/wave-log/">Read today’s brief →</a>
+    </p>
+
+    <footer class="muted">
+      <span>contact AT abstraktre.com</span>
+      <a href="https://github.com/abstrakt-re">github.com/abstrakt-re</a>
+      <span>© 2026 Abstrakt Re</span>
+    </footer>
+  </main>
+
+  <script>
+    const toggle = document.querySelector(".project-toggle");
+    const latest = document.getElementById("wave-log-latest");
+    const hintLabel = document.querySelector(".hint-label");
+
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      latest.hidden = !open;
+      hintLabel.textContent = open ? "hide latest" : "show latest";
+    });
+
+    // Wave Log's latest brief. Read in the browser, so this page never goes stale and doesn't
+    // need rebuilding when Wave Log publishes.
+    fetch("/wave-log/data/today.json")
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((brief) => {
+        const top = [...brief.signals].sort((a, b) => a.rank - b.rank)[0];
+        if (!top) return;
+        // generated_at is in Eastern time, so its first 10 characters are the brief's date.
+        const date = brief.generated_at.slice(0, 10);
+        const [year, month, day] = date.split("-").map(Number);
+        const label = new Date(Date.UTC(year, month - 1, day))
+          .toLocaleDateString("en-US", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            timeZone: "UTC",
+          })
+          .toLowerCase();
+        latest.querySelector(".latest-date").textContent = `latest · ${label}`;
+        const link = latest.querySelector(".latest-link");
+        link.textContent = `${top.title} →`;
+        link.href = `/wave-log/${date}/#signal-${top.id}`;
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
