@@ -76,13 +76,13 @@
       font-weight: 600;
     }
 
-    .muted {
-      color: var(--muted);
+    /* The title links to this page. */
+    h1 a {
+      text-decoration: none;
     }
 
-    .intro {
-      max-width: 56ch;
-      margin-top: 40px;
+    .muted {
+      color: var(--muted);
     }
 
     .domain {
@@ -264,11 +264,9 @@
 <body>
   <main class="page">
     <header>
-      <h1>Abstrakt Re</h1>
+      <h1><a href="/" aria-current="page">Abstrakt Re</a></h1>
       <p class="muted">Clarity through abstractions.</p>
     </header>
-
-    <p class="intro">Each project lives under this domain, open to people and to agents.</p>
 
     <p class="domain muted">abstraktre.com/</p>
 
