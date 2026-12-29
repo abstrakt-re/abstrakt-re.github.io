@@ -76,9 +76,20 @@
       font-weight: 600;
     }
 
-    /* The title links to this page. */
-    h1 a {
+    /* The title on the left and "About me" on the right, with the tagline on its own line below. */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    header a {
       text-decoration: none;
+    }
+
+    header p {
+      flex-basis: 100%;
     }
 
     .muted {
@@ -261,6 +272,7 @@
   <main class="page">
     <header>
       <h1><a href="/" aria-current="page">Abstrakt Re</a></h1>
+      <a href="/about/">About me</a>
       <p class="muted">Clarity through abstractions.</p>
     </header>
 
@@ -324,7 +336,6 @@
     <footer class="muted">
       <span>contact AT abstraktre.com</span>
       <a href="https://github.com/abstrakt-re">github.com/abstrakt-re</a>
-      <span>© 2026 Abstrakt Re</span>
     </footer>
   </main>
 

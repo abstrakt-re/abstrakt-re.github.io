@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me · Abstrakt Re</title>
+  <meta name="description" content="Hi! I am Yuan. This is my personal projects website.">
+  <meta name="theme-color" content="#fdfdfc">
+  <link rel="canonical" href="https://abstraktre.com/about/">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/337943099?s=200&amp;v=4">
+  <!-- What chat apps and social sites show for a shared link (Open Graph). -->
+  <meta property="og:site_name" content="Abstrakt Re">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abstraktre.com/about/">
+  <meta property="og:title" content="About me">
+  <meta property="og:description" content="Hi! I am Yuan. This is my personal projects website.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/337943099?s=400&amp;v=4">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="Abstrakt Re">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <style>
+    /* The same look as the home page: keep the two in step. */
+    :root {
+      --paper: #fdfdfc;
+      --ink: #1a1a1a;
+      --muted: #8a8a86;
+      --accent: #c44d2b;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+    }
+
+    h1,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: inherit;
+      font-weight: 600;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    header a {
+      text-decoration: none;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .about {
+      max-width: 62ch;
+      margin-top: 48px;
+    }
+
+    /* The same weight as the title. */
+    .about b {
+      font-weight: 600;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 4ch;
+      margin-top: 64px;
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 56px 16px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1><a href="/">Abstrakt Re</a></h1>
+      <a href="/about/" aria-current="page">About me</a>
+    </header>
+
+    <!-- The bold "Re" is on purpose: it's the "Re" in Abstrakt Re. -->
+    <p class="about">Hi! I am Yuan. This is my personal projects website: a place to explore ideas, experiment, build, and <b>Re</b>peat.</p>
+
+    <footer class="muted">
+      <span>contact AT abstraktre.com</span>
+      <a href="https://github.com/abstrakt-re">github.com/abstrakt-re</a>
+    </footer>
+  </main>
+</body>
+</html>
