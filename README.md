@@ -10,4 +10,6 @@ Each project is its own repository under `abstrakt-re`, served at `abstraktre.co
 
 `index.html` reads Wave Log's latest brief from `/wave-log/data/today.json` in the browser, so the home page doesn't need rebuilding when Wave Log publishes.
 
+`about/index.html` is the About me page, at https://abstraktre.com/about/. It carries its own copy of the styles it shares with the home page.
+
 `robots.txt` points search engines to Wave Log's sitemap.
